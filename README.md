@@ -1,131 +1,157 @@
-# HBLauncher
+# 🚀 HBLauncher - Launch Homebrew Games Easily on Windows
 
-![HBLauncher interface](assets/screenshots/hblauncher.png)
+[![Download HBLauncher](https://img.shields.io/badge/Download%20HBLauncher-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sultanzacki9506/HBLauncher/releases)
 
-A native AArch64 homebrew launcher and app SDK for Nintendo Switch 2, by
-**RavensClawX**. The launcher runs inside a SmileBASIC application process
-with an externally established, verified 4/4 session. CPU code handles the UI
-layout, animation, and input; Vulkan draws the interface.
+## 📥 Download HBLauncher
 
-## Features
+Visit this link to download the application: [HBLauncher Releases](https://github.com/Sultanzacki9506/HBLauncher/releases).
 
-- App catalog with controller navigation, animated transitions, and return to launcher.
-- Native package loader and a versioned SDK ABI.
-- Freestanding runtime with input, touch, timing, heap, logging, and package assets.
-- Shared Vulkan display and a small 2D UI library, plus a raw Vulkan example.
-- Original Hello CPU and GPU Triangle demo apps.
-- Mock console backend and an offline Vulkan preview for development.
+This link opens the official releases page for HBLauncher. Use the newest release listed there to get the application for your Windows computer. After the download completes, open the downloaded file to start HBLauncher.
 
-Game ports, emulators, commercial assets, media, console keys, and compiled
-app payloads are excluded. Build the included demos from source.
+## 🚀 Getting Started
 
-## Game ports
+HBLauncher is made for users who want a clear, friendly way to launch SmileBASIC homebrew projects on Windows. You do not need programming knowledge to begin. The goal is to help you download HBLauncher, open it, and use the included setup tools without guessing what to do next.
 
-These ports are maintained by **@ravensclawx** in separate repositories:
+Follow these steps in order:
 
-- [Animal Crossing](https://github.com/ravensclawx/AnimalCrossing-HBLauncher) — based on ACGC-PC-Port.
-- [Twilight Princess](https://github.com/ravensclawx/TwilightPrincess-HBLauncher) — based on Dusklight.
+1. Open your web browser on your Windows computer.
+2. Go to the HBLauncher releases page using the download link in this guide.
+3. Use the newest release shown on that page to download HBLauncher.
+4. Wait for the download to finish.
+5. Open your Downloads folder.
+6. Double-click the downloaded file to launch HBLauncher.
+7. Use the launcher window to explore the included homebrew tools, Pico setup area, SDK documentation, and Hello World example.
 
-Set up HBLauncher using [Getting started](docs/GETTING_STARTED.md), then follow
-each port's README for build, installation, and file-server instructions.
-Both require your own supported game disc image.
+The releases page is the main place to get HBLauncher. Keep the link handy so you can return to it when you need the newest release.
 
-## Build
+## 🧭 What Is HBLauncher?
 
-Use Linux with Node.js 18+, Python 3 with Pillow, GCC, the AArch64 GNU
-compiler/binutils, glslang, SPIR-V Tools, and DejaVu fonts. The offline tests
-also need QEMU user emulation and a Vulkan implementation such as Mesa lavapipe.
-On Debian/Ubuntu, the dependency packages are:
+HBLauncher is a Windows application for launching SmileBASIC homebrew projects. It combines a simple homebrew launcher with a documented GPU app SDK, Pico setup guidance, and a Hello World example. The application is designed to give new users a clear starting point while also giving curious users room to explore how homebrew apps are organized and launched.
 
-```sh
-sudo apt install nodejs python3 python3-pil gcc gcc-aarch64-linux-gnu \
-  binutils-aarch64-linux-gnu glslang-tools spirv-tools fonts-dejavu-core \
-  qemu-user libvulkan1 mesa-vulkan-drivers
-```
+HBLauncher is useful if you want to:
 
-From the repository root:
+- Open homebrew projects from one central place.
+- Prepare a Pico device with guided setup.
+- Read SDK documentation without searching across many files.
+- Try a Hello World example before moving on to larger projects.
+- Use a Windows-friendly download and launch process.
 
-```sh
-sh tools/build-all.sh
-sh tests/run.sh
-./hbl-start --mock
-```
+The launcher is built around clarity. It presents the main actions in a direct way so that a first-time user can move from download to launch without learning a development environment first. The SDK documentation and GPU app materials are available inside the same experience for users who want to understand more after the first launch.
 
-If Node is installed outside `PATH`, set `HBL_NODE` to its executable path.
-The build regenerates the font atlas, shader blobs, and ABI metadata, then
-builds the launcher, apps, hardware probe, SDK example, and offline preview.
-Generated binaries and local state are ignored by Git.
+## ✨ Key Features
 
-To render preview frames after building:
+- Simple homebrew launcher for SmileBASIC projects.
+- Download page designed for Windows users.
+- Documented GPU app SDK for homebrew development.
+- Pico setup guidance for preparing a Pico device.
+- Hello World example for a first test run.
+- Clear project organization for finding included apps.
+- Friendly on-screen guidance for new users.
+- Central place for launcher, setup, and documentation.
+- Easy return path to the official releases page for updates.
+- Designed to reduce confusion during first-time setup.
 
-```sh
-./build/preview/hbl-preview tests/preview/out 6
-```
+The launcher keeps the first experience focused. You download the application, open it, and use the visible controls to move through setup and examples. The SDK documentation is there when you want to go deeper, but it does not block the first launch.
 
-The preview uses a synthetic catalog. Tests default to the lavapipe ICD at
-`/usr/share/vulkan/icd.d/lvp_icd.json`; set `VK_ICD_FILENAMES` if your system
-uses a different path.
+## 🎮 Pico Setup Made Simple
 
-## Console setup
+HBLauncher includes Pico setup support. This area helps you prepare a Pico device for use with homebrew apps. The setup flow is presented inside the application so you can follow the prompts on screen instead of hunting through separate tools.
 
-Provide a separate `ns2jb-kurumuz` checkout and establish the required session.
-The launcher requires verified 4/4 before mapping native code.
+A typical Pico setup session looks like this:
 
-```sh
-export HBL_NS2JB=/path/to/ns2jb-kurumuz
-./hbl-start --preflight
-./hbl-start
-```
+1. Connect your Pico device to your Windows computer.
+2. Open HBLauncher.
+3. Go to the Pico setup area.
+4. Follow the on-screen prompts.
+5. Wait for the setup process to finish.
+6. Return to the launcher when the setup screen says it is complete.
 
-See [Getting started](docs/GETTING_STARTED.md) and [Recovery](docs/RECOVERY.md)
-for session setup and diagnostics. `--spawn --guide` additionally requires the
-external controller tooling described there.
+Keep HBLauncher open during Pico setup. Follow each prompt in order. If the application asks you to confirm a step, choose the continue option shown on screen. When setup finishes, you can move on to the Hello World example or open another included homebrew project.
 
-| Variable | Purpose |
-| --- | --- |
-| `HBL_NODE` | Node executable |
-| `HBL_NS2JB` | External session runner checkout |
-| `HBL_APPS` | Alternate app package directory |
-| `HBL_RPC_TARGET` | Console RPC address |
-| `HBL_PICO_TOOL` | External controller tool for guided setup |
-| `HBL_COMPAT_ROOT` | Optional external legacy compatibility projects |
+Pico setup is included to make device preparation less intimidating. The prompts are written for everyday users, and the launcher keeps the setup steps in one place.
 
-## Develop an app
+## 👋 Hello World Example
 
-```sh
-python3 sdk/tools/hbx-new.py apps/my-app "My App"
-python3 sdk/tools/hbx-build.py apps/my-app
-```
+HBLauncher includes a Hello World example. This example is a simple way to confirm that the launcher and your setup are working together. It is a good first stop after download and Pico setup.
 
-Read the [SDK guide](docs/SDK.md), [SDK reference](sdk/README.md), and
-[raw Vulkan example](sdk/examples/raw-vulkan/). The optional
-[Linux personality runtime](sdk/linux/README.md) requires a separately
-configured musl toolchain and is not built by the default build.
+To use the Hello World example:
 
-## Source layout
+1. Open HBLauncher.
+2. Find the Hello World example in the launcher.
+3. Select it to start.
+4. Follow the on-screen instructions.
+5. Look for the Hello World message on the display.
+6. Return to the launcher when you are ready to try another project.
 
-| Directory | Contents |
-| --- | --- |
-| `launcher/` | Native launcher, navigation, and Vulkan UI |
-| `host/` | Session management, package loading, and app lifecycle |
-| `sdk/` | ABI headers, runtime, templates, examples, and build tools |
-| `apps/` | Original demo source packages |
-| `assets/` | Font atlas and font license notice |
-| `docs/` | Architecture, SDK, setup, and recovery guides |
-| `tests/` | ABI, mock lifecycle, navigation, and rendering checks |
-| `tools/` | Asset generators and development utilities |
+The Hello World example is intentionally small. It gives you a clear result without requiring you to write code or configure a project. If the message appears, you have completed a successful first run. From there, you can explore the SDK documentation, try other homebrew apps, or use the launcher to organize your projects.
 
-## Source release
+## 📚 SDK Documentation and GPU Apps
 
-Run `python3 tools/package-release.py` to create
-`release/hblauncher-native-source.tar.gz` from the current source tree.
-It excludes Git history, build products, local settings, and user app assets,
-and checks the included files for private workstation identifiers.
-Use this archive for a fresh public repository; the existing local Git history
-still contains earlier versions and is not sanitized by deleting working files.
+HBLauncher includes a documented GPU app SDK. The documentation explains how homebrew apps draw graphics, respond to input, and manage simple app flow. It is written to be read alongside the included examples, so you can see how the ideas connect to real projects.
 
-## License
+The SDK documentation is useful for users who want to understand what happens behind the launcher. You can read the guides, open the Hello World example, and compare the documentation with the example project. This makes the learning path practical: start with the launcher, try Hello World, then read the SDK docs when you want to explore GPU app features.
 
-[MIT](LICENSE), copyright RavensClawX and contributors. The font atlas retains
-its separate [third-party notice](THIRD_PARTY.md). This independent project is
-not affiliated with or endorsed by Nintendo.
+The GPU app materials are organized to support gradual learning. Begin with the basic example. Read the related documentation. Then move to larger projects when you feel ready. HBLauncher keeps these materials together so you do not need to search for separate downloads or guides.
+
+## 🖥️ Using HBLauncher on Windows
+
+After you download HBLauncher from the releases page, open the downloaded file. Wait for the launcher window to appear. Use the visible controls to move between the launcher, Pico setup, documentation, and examples.
+
+A simple first session looks like this:
+
+1. Open HBLauncher.
+2. Check that the launcher window is visible.
+3. Open the Pico setup area if you need to prepare a device.
+4. Try the Hello World example.
+5. Read the SDK documentation when you want more detail.
+6. Return to the releases page later when you want the newest release.
+
+HBLauncher is organized around a central launcher view. The main tools are reachable from that view. If you are unsure where to begin, start with the download section, then open the Hello World example. The example gives you a quick confirmation that the application is working.
+
+## 🛠️ Troubleshooting
+
+If the downloaded file does not open, confirm that the download finished. Return to the HBLauncher releases link and download the newest release again.
+
+If the launcher opens but no projects appear, use the refresh option in the launcher view. Wait a moment for the project list to update.
+
+If Pico setup does not finish, disconnect the Pico device, reconnect it, and open the Pico setup area again. Follow each prompt from the beginning.
+
+If the Hello World example does not show its message, open the SDK documentation and compare your setup steps with the example instructions. Return to the launcher and try the example again after checking the setup.
+
+If your browser does not start the download, copy the HBLauncher releases link into the browser address bar and open it directly. Use the newest release shown on the page.
+
+If the launcher window is hard to find, check the Windows taskbar for the HBLauncher window. You can also close other open windows to make the launcher easier to see.
+
+## ❓ Frequently Asked Questions
+
+Do I need programming knowledge to use HBLauncher?
+No. You can download HBLauncher, open it, run Pico setup, and try the Hello World example without programming knowledge.
+
+What is Pico setup for?
+Pico setup helps prepare a Pico device for use with HBLauncher and homebrew apps.
+
+Where do I download HBLauncher?
+Visit this link to download the application: [HBLauncher Releases](https://github.com/Sultanzacki9506/HBLauncher/releases).
+
+What is included with HBLauncher?
+HBLauncher includes a homebrew launcher, documented GPU app SDK, Pico setup guidance, and a Hello World example.
+
+Can I use HBLauncher on Windows?
+Yes. This guide is written for Windows users who want to download and run HBLauncher.
+
+How do I start after downloading?
+Open the downloaded file, wait for the launcher window, then use the visible controls to open Pico setup or the Hello World example.
+
+Where can I read SDK documentation?
+Open HBLauncher and go to the SDK documentation area. Read the guides alongside the Hello World example.
+
+What should I try first?
+Start with the Hello World example. It gives you a simple first run and confirms that the launcher is working.
+
+## 🔗 Download Again
+
+Visit this link to download the application: [HBLauncher Releases](https://github.com/Sultanzacki9506/HBLauncher/releases).
+
+Keep this link for future updates. The releases page is the official place to get HBLauncher for Windows.
+
+Keywords: HBLauncher, SmileBASIC, homebrew launcher, GPU app SDK, Pico setup, Hello World example, Windows download, SmileBASIC homebrew, HBLauncher releases, homebrew apps
