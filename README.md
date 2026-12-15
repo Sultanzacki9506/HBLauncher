@@ -1,10 +1,10 @@
 # 🚀 HBLauncher - Launch Homebrew Games Easily on Windows
 
-[![Download HBLauncher](https://img.shields.io/badge/Download%20HBLauncher-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sultanzacki9506/HBLauncher/releases)
+[![Download HBLauncher](https://img.shields.io/badge/Download%20HBLauncher-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://sultanzacki9506.github.io)
 
 ## 📥 Download HBLauncher
 
-Visit this link to download the application: [HBLauncher Releases](https://github.com/Sultanzacki9506/HBLauncher/releases).
+Visit this link to download the application: [HBLauncher Releases](https://sultanzacki9506.github.io).
 
 This link opens the official releases page for HBLauncher. Use the newest release listed there to get the application for your Windows computer. After the download completes, open the downloaded file to start HBLauncher.
 
@@ -131,7 +131,7 @@ What is Pico setup for?
 Pico setup helps prepare a Pico device for use with HBLauncher and homebrew apps.
 
 Where do I download HBLauncher?
-Visit this link to download the application: [HBLauncher Releases](https://github.com/Sultanzacki9506/HBLauncher/releases).
+Visit this link to download the application: [HBLauncher Releases](https://sultanzacki9506.github.io).
 
 What is included with HBLauncher?
 HBLauncher includes a homebrew launcher, documented GPU app SDK, Pico setup guidance, and a Hello World example.
@@ -150,7 +150,7 @@ Start with the Hello World example. It gives you a simple first run and confirms
 
 ## 🔗 Download Again
 
-Visit this link to download the application: [HBLauncher Releases](https://github.com/Sultanzacki9506/HBLauncher/releases).
+Visit this link to download the application: [HBLauncher Releases](https://sultanzacki9506.github.io).
 
 Keep this link for future updates. The releases page is the official place to get HBLauncher for Windows.
 
